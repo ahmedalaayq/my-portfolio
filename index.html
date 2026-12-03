@@ -1,665 +1,329 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ahmed Alaayq — Flutter Developer & Mobile App Engineer building high-quality, cross-platform apps. Based in Cairo, Egypt." />
-  <meta name="keywords" content="Flutter Developer, Mobile App Engineer, Dart, Firebase, Cairo, Egypt, Ahmed Alaayq" />
-  <meta name="author" content="Ahmed Alaayq" />
-
-  <meta property="og:title" content="Ahmed Alaayq — Flutter Developer" />
-  <meta property="og:description" content="Cross-platform mobile apps with Flutter & Dart. Clean architecture, Firebase, RESTful APIs." />
-  <meta property="og:type" content="website" />
-
   <title>Ahmed Alaayq — Flutter Developer</title>
+  <meta name="description" content="Ahmed Alaayq is a Flutter developer in Cairo. Published apps on the App Store and Google Play: Beturn HR and GDG Benha." />
+  <meta name="author" content="Ahmed Alaayq" />
+  <meta property="og:title" content="Ahmed Alaayq — Flutter Developer" />
+  <meta property="og:description" content="Flutter apps published on the App Store and Google Play. Clean architecture, Firebase, REST APIs." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0C0F14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A4BFF'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="nav" id="navbar">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="Ahmed Alaayq home">
-        <span class="logo-bracket">&lt;</span>Ahmed<span class="logo-accent">Alaayq</span><span class="logo-bracket">/&gt;</span>
-      </a>
+      <a href="#top" class="nav-logo" aria-label="Ahmed Alaayq, home">Ahmed Alaayq</a>
 
-      <ul class="nav-links" role="list">
-        <li><a href="#about"     class="nav-link" data-section="about">About</a></li>
-        <li><a href="#skills"    class="nav-link" data-section="skills">Skills</a></li>
-        <li><a href="#projects"  class="nav-link" data-section="projects">Projects</a></li>
-        <li><a href="#experience"class="nav-link" data-section="experience">Experience</a></li>
-        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
-        <li><a href="#contact"   class="nav-link" data-section="contact">Contact</a></li>
-      </ul>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#apps">Apps</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-      <div class="nav-controls">
-        <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light mode">
-          <i class="fa-solid fa-moon" id="theme-icon"></i>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
         </button>
-        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+        <button class="icon-btn nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
       </div>
     </div>
+  </header>
 
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
-      <ul role="list">
-        <li><a href="#about"      class="nav-link" data-section="about">About</a></li>
-        <li><a href="#skills"     class="nav-link" data-section="skills">Skills</a></li>
-        <li><a href="#projects"   class="nav-link" data-section="projects">Projects</a></li>
-        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
-        <li><a href="#education"  class="nav-link" data-section="education">Education</a></li>
-        <li><a href="#contact"    class="nav-link" data-section="contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main>
-    <section id="hero" aria-label="Introduction">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="hero-content">
-        <p class="hero-eyebrow reveal-up">👋 Hello, I'm</p>
-
-        <h1 class="hero-name reveal-up delay-1">
-          Ahmed<br />
-          <span class="name-accent">Alaayq</span>
-        </h1>
-
-        <p class="hero-role reveal-up delay-2">
-          <span class="role-prefix">&gt; </span><span id="typewriter"></span><span class="cursor-blink">|</span>
-        </p>
-
-        <p class="hero-bio reveal-up delay-3">
-          Flutter Developer with <strong>2+ years</strong> of experience crafting
-          cross-platform mobile experiences — clean architecture, RESTful APIs,
-          and pixel-perfect UI from design to deployment.
-        </p>
-
-        <div class="hero-ctas reveal-up delay-4">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fa-solid fa-rocket"></i> View My Work
-          </a>
-          <a href="#contact" class="btn btn-ghost">
-            <i class="fa-solid fa-paper-plane"></i> Let's Talk
-          </a>
-          <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="btn btn-icon" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/ahmed-alaayq-21a55b279" target="_blank" rel="noopener" class="btn btn-icon" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-        </div>
-
-        <div class="hero-stats reveal-up delay-5">
-          <div class="stat">
-            <span class="stat-num">2+</span>
-            <span class="stat-label">Years Flutter</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat">
-            <span class="stat-num">4+</span>
-            <span class="stat-label">Live Projects</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat">
-            <span class="stat-num">2</span>
-            <span class="stat-label">Teaching Roles</span>
-          </div>
-        </div>
-      </div>
-
-      <a href="#about" class="scroll-cue" aria-label="Scroll down">
-        <i class="fa-solid fa-chevron-down"></i>
-      </a>
-    </section>
-
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <p class="section-eyebrow">Who I Am</p>
-          <h2 id="about-heading" class="section-title">About Me</h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-visual reveal-left">
-            <div class="avatar-frame">
-              <div class="avatar-placeholder" aria-hidden="true">
-                <span class="avatar-initials">AA</span>
-              </div>
-              <div class="avatar-ring" aria-hidden="true"></div>
-              <div class="float-badge badge-flutter" aria-hidden="true">
-                <i class="fa-brands fa-flutter" style="color:#54C5F8"></i> Flutter
-              </div>
-              <div class="float-badge badge-firebase" aria-hidden="true">
-                🔥 Firebase
-              </div>
-            </div>
-          </div>
-
-          <div class="about-text reveal-right">
-            <p class="about-lead">
-              I'm a Flutter Developer and Technical Instructor based in Cairo, Egypt,
-              passionate about building apps that are as beautiful under the hood as
-              they are on screen.
-            </p>
-            <p>
-              With a strong foundation in <strong>Clean Architecture</strong> and
-              state management patterns (BLoC, Cubit, Provider), I
-              translate complex design requirements into responsive, production-ready
-              interfaces that scale.
-            </p>
-            <p>
-              Beyond coding, I'm deeply invested in the Flutter community — volunteering
-              as <strong>Vice Head of Flutter at GDG Benha</strong> and teaching
-              practical Flutter workshops at Skills Area. I believe knowledge grows when
-              shared.
-            </p>
-
-            <ul class="about-facts" role="list">
-              <li>
-                <i class="fa-solid fa-location-dot"></i>
-                Cairo, Egypt
-              </li>
-              <li>
-                <i class="fa-solid fa-envelope"></i>
-                <a href="mailto:ahmed.alaayq@gmail.com">ahmed.alaayq@gmail.com</a>
-              </li>
-              <li>
-                <i class="fa-solid fa-phone"></i>
-                +20 106 612 0492
-              </li>
-              <li>
-                <i class="fa-solid fa-language"></i>
-                Arabic (Native) &nbsp;·&nbsp; English (B2/C1)
-              </li>
-            </ul>
-
-            <a href="mailto:ahmed.alaayq@gmail.com" class="btn btn-primary" style="margin-top:1.5rem">
-              <i class="fa-solid fa-download"></i> Get In Touch
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section section-alt" aria-labelledby="skills-heading">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <p class="section-eyebrow">What I Work With</p>
-          <h2 id="skills-heading" class="section-title">Technical Skills</h2>
-        </div>
-
-        <div class="skills-grid">
-
-          <article class="skill-card reveal-up" aria-label="Mobile Development skills">
-            <div class="skill-card-icon">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <h3>Mobile Development</h3>
-            <div class="skill-pills">
-              <span class="pill pill-primary">Flutter</span>
-              <span class="pill pill-primary">Dart</span>
-              <span class="pill">Cross-Platform</span>
-              <span class="pill">Responsive UI</span>
-              <span class="pill">Custom Widgets</span>
-              <span class="pill">Animation</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal-up delay-1" aria-label="State Management skills">
-            <div class="skill-card-icon">
-              <i class="fa-solid fa-diagram-project"></i>
-            </div>
-            <h3>State Management</h3>
-            <div class="skill-pills">
-              <span class="pill pill-primary">BLoC / Cubit</span>
-              <span class="pill pill-primary">GetX</span>
-              <span class="pill">Provider</span>
-              <span class="pill">Riverpod</span>
-              <span class="pill">setState</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal-up delay-2" aria-label="Backend and services skills">
-            <div class="skill-card-icon">
-              <i class="fa-solid fa-server"></i>
-            </div>
-            <h3>Backend &amp; Services</h3>
-            <div class="skill-pills">
-              <span class="pill pill-primary">Firebase</span>
-              <span class="pill pill-primary">RESTful APIs</span>
-              <span class="pill">Supabase</span>
-              <span class="pill">HTTP / Dio</span>
-              <span class="pill">Cloud Firestore</span>
-              <span class="pill">SQL (Beginner)</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal-up delay-3" aria-label="Developer tools skills">
-            <div class="skill-card-icon">
-              <i class="fa-solid fa-screwdriver-wrench"></i>
-            </div>
-            <h3>Dev Tools</h3>
-            <div class="skill-pills">
-              <span class="pill pill-primary">Git</span>
-              <span class="pill">GitHub</span>
-              <span class="pill">GitLab</span>
-              <span class="pill">Android Studio</span>
-              <span class="pill">VS Code</span>
-              <span class="pill">CI/CD Basics</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal-up delay-4" aria-label="Architecture and QA skills">
-            <div class="skill-card-icon">
-              <i class="fa-solid fa-layer-group"></i>
-            </div>
-            <h3>Architecture &amp; QA</h3>
-            <div class="skill-pills">
-              <span class="pill pill-primary">Clean Architecture</span>
-              <span class="pill">Unit Testing</span>
-              <span class="pill">Widget Testing</span>
-              <span class="pill">SharedPreferences</span>
-              <span class="pill">Play Store Deploy</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal-up delay-5" aria-label="Soft skills">
-            <div class="skill-card-icon">
-              <i class="fa-solid fa-people-group"></i>
-            </div>
-            <h3>Professional</h3>
-            <div class="skill-pills">
-              <span class="pill">Problem Solving</span>
-              <span class="pill">Agile / Scrum</span>
-              <span class="pill">Team Mentoring</span>
-              <span class="pill">Technical Teaching</span>
-              <span class="pill">Communication</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <p class="section-eyebrow">Things I've Built</p>
-          <h2 id="projects-heading" class="section-title">Featured Projects</h2>
-        </div>
-
-        <div class="projects-grid">
-
-          <article class="project-card reveal-up" aria-label="Fruit Hub project">
-            <div class="project-thumb">
-              <div class="project-thumb-bg bg-1" aria-hidden="true">
-                <i class="fa-solid fa-basket-shopping project-icon"></i>
-              </div>
-              <span class="project-badge">Live</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Fruit Hub</h3>
-              <p class="project-type">E-Commerce App</p>
-              <p class="project-desc">
-                Full-featured Flutter e-commerce app with product browsing, cart
-                management, and secure checkout. Multi-provider social login
-                (Google, Apple, Facebook) via Firebase Auth, built on Clean
-                Architecture for long-term scalability.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Firebase Auth</span>
-                <span class="tag">Clean Architecture</span>
-                <span class="tag">Dart</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="project-link">
-                  <i class="fa-brands fa-github"></i> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-up delay-1" aria-label="Tasky project">
-            <div class="project-thumb">
-              <div class="project-thumb-bg bg-2" aria-hidden="true">
-                <i class="fa-solid fa-list-check project-icon"></i>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Tasky</h3>
-              <p class="project-type">Task Management App</p>
-              <p class="project-desc">
-                High-performance daily task manager with progress tracking and
-                persistent storage. Modular, reusable widget system with
-                Provider state management — designed for clarity and speed on
-                both Android and iOS.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Provider</span>
-                <span class="tag">SharedPreferences</span>
-                <span class="tag">Responsive UI</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="project-link">
-                  <i class="fa-brands fa-github"></i> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-up delay-2" aria-label="Chat App project">
-            <div class="project-thumb">
-              <div class="project-thumb-bg bg-3" aria-hidden="true">
-                <i class="fa-solid fa-comments project-icon"></i>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Chat App</h3>
-              <p class="project-type">Real-Time Messaging</p>
-              <p class="project-desc">
-                Real-time chat built with Flutter + Firebase. Features user
-                authentication, chat rooms, and instant message delivery via
-                Cloud Firestore streams. GetX + Cubit for state, clean
-                architecture for maintainability.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Firebase</span>
-                <span class="tag">Firestore</span>
-                <span class="tag">GetX</span>
-                <span class="tag">Cubit</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="project-link">
-                  <i class="fa-brands fa-github"></i> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-up delay-3" aria-label="Meals App project">
-            <div class="project-thumb">
-              <div class="project-thumb-bg bg-4" aria-hidden="true">
-                <i class="fa-solid fa-utensils project-icon"></i>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Meals App</h3>
-              <p class="project-type">Recipe Browser</p>
-              <p class="project-desc">
-                Browse meals by category with advanced filtering, favorites, and
-                detail views. Built with Flutter Navigator for seamless routing,
-                Stateful Widgets for UI state, and an efficient GridView / ListView
-                layout system.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Navigator</span>
-                <span class="tag">GridView</span>
-                <span class="tag">Custom Widgets</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="project-link">
-                  <i class="fa-brands fa-github"></i> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="projects-cta reveal-up">
-          <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="btn btn-ghost">
-            <i class="fa-brands fa-github"></i> See All on GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section section-alt" aria-labelledby="experience-heading">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <p class="section-eyebrow">Where I've Worked</p>
-          <h2 id="experience-heading" class="section-title">Experience</h2>
-        </div>
-
-        <div class="timeline">
-
-          <article class="timeline-item reveal-up" aria-label="Vice Head Flutter at GDG Benha">
-            <div class="timeline-marker" aria-hidden="true">
-              <div class="marker-dot"></div>
-              <div class="marker-line"></div>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-role">Vice Head of Flutter</h3>
-                  <p class="timeline-org">
-                    <i class="fa-solid fa-building"></i> GDG Benha
-                  </p>
-                </div>
-                <span class="timeline-period">Sep 2025 – Jan 2026</span>
-              </div>
-              <ul class="timeline-bullets" role="list">
-                <li>Led Flutter community initiatives, sharing advanced knowledge in Flutter, RESTful API integration, and Firebase services.</li>
-                <li>Delivered hands-on workshops covering state management patterns including GetX, BLoC, and Cubit.</li>
-                <li>Mentored developers and supported technical sessions to promote modern app development best practices.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Mentoring</span>
-                <span class="tag">Firebase</span>
-                <span class="tag">Workshops</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-item reveal-up delay-1" aria-label="Flutter Instructor at Skills Area">
-            <div class="timeline-marker" aria-hidden="true">
-              <div class="marker-dot"></div>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-role">Flutter Instructor</h3>
-                  <p class="timeline-org">
-                    <i class="fa-solid fa-chalkboard-user"></i> Skills Area
-                  </p>
-                </div>
-                <span class="timeline-period">Jun 2025 – Nov 2025</span>
-              </div>
-              <ul class="timeline-bullets" role="list">
-                <li>Delivered hands-on training sessions in Flutter &amp; Dart for beginner to intermediate learners.</li>
-                <li>Guided students through building real-world applications and mini projects from scratch.</li>
-                <li>Reviewed student code with detailed, constructive feedback to accelerate technical growth.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span class="tag">Teaching</span>
-                <span class="tag">Flutter</span>
-                <span class="tag">Dart</span>
-                <span class="tag">Code Review</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="section" aria-labelledby="education-heading">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <p class="section-eyebrow">Academic Background</p>
-          <h2 id="education-heading" class="section-title">Education</h2>
-        </div>
-
-        <div class="edu-grid">
-          <article class="edu-card reveal-up" aria-label="Faculty of Specific Education education">
-            <div class="edu-icon" aria-hidden="true">
-              <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <div class="edu-body">
-              <p class="edu-eyebrow">Bachelor's Degree</p>
-              <h3 class="edu-degree">Faculty of Specific Education</h3>
-              <p class="edu-school">
-                <i class="fa-solid fa-university"></i> Benha University &nbsp;|&nbsp; Benha, Egypt
-              </p>
-              <p class="edu-period">
-                <i class="fa-regular fa-calendar"></i> 2022 – 2026
-              </p>
-              <p class="edu-note">
-                Concurrent with active Flutter development work, community leadership,
-                and technical instruction — demonstrating strong time management and
-                professional drive.
-              </p>
-            </div>
-          </article>
-
-          <article class="edu-card reveal-up delay-1" aria-label="Community learning">
-            <div class="edu-icon" aria-hidden="true">
-              <i class="fa-solid fa-people-roof"></i>
-            </div>
-            <div class="edu-body">
-              <p class="edu-eyebrow">Community & Self-Learning</p>
-              <h3 class="edu-degree">Google Developer Groups</h3>
-              <p class="edu-school">
-                <i class="fa-brands fa-google"></i> GDG Benha — Flutter Chapter
-              </p>
-              <p class="edu-period">
-                <i class="fa-regular fa-calendar"></i> 2025 – Present
-              </p>
-              <p class="edu-note">
-                Active volunteer and vice chapter head, contributing workshops,
-                code sessions, and community growth for Benha's Flutter ecosystem.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section section-alt" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <p class="section-eyebrow">Let's Build Together</p>
-          <h2 id="contact-heading" class="section-title">Get In Touch</h2>
-          <p class="section-sub reveal-up">
-            Available for freelance projects, full-time roles, and Flutter mentoring.
-            Send a message and I'll get back to you within 24 hours.
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Flutter developer in Cairo, open to work</p>
+          <h1>Mobile apps people open every day.</h1>
+          <p class="lead">
+            I'm Ahmed Alaayq. I build Flutter apps with clean architecture, from the first screen to the store listing.
+            Two of them are live on the App Store and Google Play today.
           </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#apps">See published apps</a>
+            <a class="btn btn-quiet" href="mailto:ahmed.alaayq@gmail.com">Email me</a>
+          </div>
         </div>
 
-        <div class="contact-grid">
-
-          <div class="contact-info reveal-left">
-            <div class="contact-card">
-              <i class="fa-solid fa-envelope contact-card-icon"></i>
-              <div>
-                <p class="contact-card-label">Email</p>
-                <a href="mailto:ahmed.alaayq@gmail.com" class="contact-card-value">ahmed.alaayq@gmail.com</a>
-              </div>
-            </div>
-            <div class="contact-card">
-              <i class="fa-solid fa-phone contact-card-icon"></i>
-              <div>
-                <p class="contact-card-label">Phone</p>
-                <a href="tel:+201066120492" class="contact-card-value">+20 106 612 0492</a>
-              </div>
-            </div>
-            <div class="contact-card">
-              <i class="fa-solid fa-location-dot contact-card-icon"></i>
-              <div>
-                <p class="contact-card-label">Location</p>
-                <span class="contact-card-value">Cairo, Egypt 🇪🇬</span>
-              </div>
-            </div>
-
-            <div class="social-links">
-              <a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub profile">
-                <i class="fa-brands fa-github"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/ahmed-alaayq-21a55b279" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn profile">
-                <i class="fa-brands fa-linkedin-in"></i>
-              </a>
-              <a href="mailto:ahmed.alaayq@gmail.com" class="social-btn" aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
-              </a>
-              <a href="tel:+201066120492" class="social-btn" aria-label="Phone">
-                <i class="fa-solid fa-phone"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-form-wrap reveal-right">
-            <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name" class="form-label">Name <span aria-hidden="true">*</span></label>
-                  <input type="text" id="name" name="name" class="form-input" placeholder="Your full name" required autocomplete="name" />
-                  <span class="form-error" role="alert" aria-live="polite"></span>
-                </div>
-                <div class="form-group">
-                  <label for="email" class="form-label">Email <span aria-hidden="true">*</span></label>
-                  <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email" />
-                  <span class="form-error" role="alert" aria-live="polite"></span>
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="subject" class="form-label">Subject</label>
-                <input type="text" id="subject" name="subject" class="form-input" placeholder="Project inquiry, job offer…" autocomplete="off" />
-              </div>
-              <div class="form-group">
-                <label for="message" class="form-label">Message <span aria-hidden="true">*</span></label>
-                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your project…" required rows="5"></textarea>
-                <span class="form-error" role="alert" aria-live="polite"></span>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span>Send Message</span>
-                <span class="btn-loader" aria-hidden="true"></span>
-              </button>
-              <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
-                <i class="fa-solid fa-circle-check"></i>
-                Message sent! I'll be in touch soon.
-              </div>
-            </form>
-          </div>
-
-        </div>
+        <aside class="live" aria-label="Apps live on the stores">
+          <p class="live-title">Live on the stores</p>
+          <a class="live-row" href="#beturn">
+            <img class="app-icon" src="https://play-lh.googleusercontent.com/9t2xoapFfjRyBUx6Y0sUp1J_lXB5CgKRQzPvG3A5E41Hqga_pUVWcYfvJDS2wUMMGxLbwQNFsJxPJz0sdIKBUQ=w192-h192" alt="" width="48" height="48" referrerpolicy="no-referrer" />
+            <span class="live-meta">
+              <strong>Beturn HR</strong>
+              <span>Attendance and employee self-service</span>
+            </span>
+            <span class="live-stores" aria-label="iOS and Android">
+              <i class="fa-brands fa-apple" aria-hidden="true"></i>
+              <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+            </span>
+          </a>
+          <a class="live-row" href="#gdg">
+            <img class="app-icon" src="https://play-lh.googleusercontent.com/lACf0YmBEvct_3RMXZtUgd6mYdOHEuN7uvEraxYJnMyEmyZJWtlh_Pq6ToWeuPDryMd65SCiFNd7x118YoTa=w192-h192" alt="" width="48" height="48" referrerpolicy="no-referrer" />
+            <span class="live-meta">
+              <strong>GDG Benha</strong>
+              <span>Events, agenda and tickets</span>
+            </span>
+            <span class="live-stores" aria-label="Android">
+              <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+            </span>
+          </a>
+          <p class="live-foot">Also: vice head of Flutter at GDG Benha, and a Flutter instructor.</p>
+        </aside>
       </div>
     </section>
 
+    <!-- PUBLISHED APPS -->
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="apps-title">Published apps</h2>
+          <p>Shipped to real users on the App Store and Google Play.</p>
+        </header>
+
+        <article class="app" id="beturn">
+          <div class="app-info">
+            <div class="app-id">
+              <img class="app-icon app-icon-lg" src="https://play-lh.googleusercontent.com/9t2xoapFfjRyBUx6Y0sUp1J_lXB5CgKRQzPvG3A5E41Hqga_pUVWcYfvJDS2wUMMGxLbwQNFsJxPJz0sdIKBUQ=w240-h240" alt="Beturn HR app icon" width="72" height="72" referrerpolicy="no-referrer" />
+              <div>
+                <h3>Beturn HR</h3>
+                <p class="app-sub">Employee self-service app · iOS and Android</p>
+              </div>
+            </div>
+            <p class="app-desc">
+              The mobile side of Beturn's HR and ERP platform. Employees check in with GPS validation,
+              send leave requests, read salary slips and get approvals as push notifications.
+              It runs in Arabic (RTL) and English.
+            </p>
+            <ul class="facts">
+              <li><strong>Attendance</strong><span>GPS check-in and check-out, monthly calendar log</span></li>
+              <li><strong>Requests</strong><span>Leave, fingerprint corrections and advances</span></li>
+              <li><strong>Payroll</strong><span>Salary slips, allowances and deductions</span></li>
+              <li><strong>Sign-in</strong><span>Fingerprint, Face ID or PIN</span></li>
+            </ul>
+            <div class="store-row">
+              <a class="store" href="https://apps.apple.com/us/app/beturn-hr/id6795901881" target="_blank" rel="noopener">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i><span>App Store</span>
+              </a>
+              <a class="store" href="https://play.google.com/store/apps/details?id=sa.beturn.erp.employees&hl=en" target="_blank" rel="noopener">
+                <i class="fa-brands fa-google-play" aria-hidden="true"></i><span>Google Play</span>
+              </a>
+            </div>
+            <p class="app-note">Employees sign in through their company's Beturn account.</p>
+          </div>
+
+          <div class="shots" tabindex="0" role="group" aria-label="Beturn HR screenshots, scroll sideways">
+            <img src="https://play-lh.googleusercontent.com/YSXUC-mSLvmTlEhSQutdYLl6q16aCgUlHwdW14ysKBMFoTDb4IvOQMHcYG7Wth5OpB2-hGVOBWZMz6YmMEkNIw=w1052-h592" alt="Beturn HR screenshot 1" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/YfwL7XawVMpryBP4jqm22UM1ExRYZHXc5P5NuQTg9IssVjY0H3g32NpDSvFKpYU33pThZh68cMh72ni8HKRshCY=w1052-h592" alt="Beturn HR screenshot 2" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/SqDaeuI53kHWUWY-qzZORKBZsevKsEPombQy0tBt829X46DAlk9W0W477b2iJ6dkbjWe-bzrGCZmvKRsOSb_ag=w1052-h592" alt="Beturn HR screenshot 3" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/5bPHqoRZUQSlgrrzhgPumXW0o77qV0DfM6Mq2S_wBO6uvnQ9qLyPVudn3FoQs8BDLdGOoIezymalmEXaSTiLTg=w1052-h592" alt="Beturn HR screenshot 4" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/f-we2VqQX5IniqzpmJ6CtbZOZloYkA6QGoLZyvCzx8LY1dXZ2dJvqg0S7XU_SDAM3Y7IBeSC2aT1eq_jpUB0=w1052-h592" alt="Beturn HR screenshot 5" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/KIw8dM8QbZyQt649IDVms402QVxAOZYPlvvTtG_dfxhn7IyvGiDST7qsdvBr8hHwQ_nYxQCoXcdJxTQeO6ODeSE=w1052-h592" alt="Beturn HR screenshot 6" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/xE7QNEVmHRL9o1orAoN84bh8YIZV57Xgwt3riaHKnJfSYNnD84hssFSG8Udo1VmRAB8CB0kju8U-MzBG9bdf=w1052-h592" alt="Beturn HR screenshot 7" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+        </article>
+
+        <article class="app" id="gdg">
+          <div class="app-info">
+            <div class="app-id">
+              <img class="app-icon app-icon-lg" src="https://play-lh.googleusercontent.com/lACf0YmBEvct_3RMXZtUgd6mYdOHEuN7uvEraxYJnMyEmyZJWtlh_Pq6ToWeuPDryMd65SCiFNd7x118YoTa=w240-h240" alt="GDG Benha app icon" width="72" height="72" referrerpolicy="no-referrer" />
+              <div>
+                <h3>GDG Benha</h3>
+                <p class="app-sub">Community events app · Android</p>
+              </div>
+            </div>
+            <p class="app-desc">
+              The home app for the GDG Benha developer community. Members find DevFest, workshops and
+              meetups, follow the live session schedule and show a QR ticket at the door.
+            </p>
+            <ul class="facts">
+              <li><strong>Events</strong><span>Browse and register for DevFest, workshops and meetups</span></li>
+              <li><strong>Agenda</strong><span>LIVE and NEXT sessions, saved talks in My Agenda</span></li>
+              <li><strong>Tickets</strong><span>QR ticket for event check-in</span></li>
+              <li><strong>Community</strong><span>Organizers, profiles and technical tracks</span></li>
+            </ul>
+            <div class="store-row">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.gdg.benha.community.app" target="_blank" rel="noopener">
+                <i class="fa-brands fa-google-play" aria-hidden="true"></i><span>Google Play</span>
+              </a>
+              <a class="store store-quiet" href="https://gdgbenha.vercel.app/" target="_blank" rel="noopener">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i><span>Website</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="shots" tabindex="0" role="group" aria-label="GDG Benha screenshots, scroll sideways">
+            <img src="https://play-lh.googleusercontent.com/aEDzl3EB0lmNkycHae9seTP6MnUPxSdjz__lVtktn-aEQHkGuRz_Yl43VQ3LvA-5TJcyNMPiwuWSZdCJKgA-=w1052-h592" alt="GDG Benha screenshot 1" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/GwbuRlLv3bYZ0qmuOK2aNJaSCHsIctoojPAASWeQST_VEiRawv96bnTPdpm6q1C7DblcPufTMQ2qs9ADyb9O=w1052-h592" alt="GDG Benha screenshot 2" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/AtayHLj5rlEg9JhLejuVG9ZATvLrnDA5P2jl0OiZCM4LOr_N7UDS6tHSnippQ-q9B56KDDsE9pq4e2qQGKSolQ=w1052-h592" alt="GDG Benha screenshot 3" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/orv6XuPHbtSGNhY9K0M2uMjfBXtfXfdnN4V_3dZkFdTCMn-2fUjvb5NpEXkSTfd9RjICJyRVLl6rG4TLnly3bbI=w1052-h592" alt="GDG Benha screenshot 4" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/Tga4EVhyC6il2CEjlm3Is-3kRRNqNkByTyeVyQTTRCjPcvMKMfWzmWPT0n-6wBfOtB1praZA7HG1ltgH2xvJK9A=w1052-h592" alt="GDG Benha screenshot 5" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/k3mNLut5JAEaI46GVMyT_XcjjdPqgBJvUfXoEabKmmtHG6m6CRumOybE3pTGjZCQgGwWAcRSML00AANvvycy=w1052-h592" alt="GDG Benha screenshot 6" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="https://play-lh.googleusercontent.com/fzxPDy9pS9RT4OE9Ik3THlVbQVExGp_Y46dkxgYYiSpudzoDq9c884sI8RtHtqIpa8AsjxfZiaJtxR0xo6Wz=w1052-h592" alt="GDG Benha screenshot 7" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section-tint" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="projects-title">More projects</h2>
+          <p>Practice builds and portfolio apps, all in Flutter.</p>
+        </header>
+
+        <ul class="rows">
+          <li class="row">
+            <div class="row-main">
+              <h3>Fruit Hub</h3>
+              <p class="row-type">E-commerce app</p>
+            </div>
+            <p class="row-desc">Product browsing, cart and checkout, with Google, Apple and Facebook sign-in through Firebase Auth. Built on Clean Architecture.</p>
+            <p class="tags"><span>Flutter</span><span>Firebase Auth</span><span>Clean Architecture</span></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h3>Chat App</h3>
+              <p class="row-type">Real-time messaging</p>
+            </div>
+            <p class="row-desc">Authentication, chat rooms and instant delivery over Cloud Firestore streams. GetX and Cubit for state.</p>
+            <p class="tags"><span>Firebase</span><span>Firestore</span><span>GetX</span><span>Cubit</span></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h3>Tasky</h3>
+              <p class="row-type">Task manager</p>
+            </div>
+            <p class="row-desc">Daily task manager with progress tracking and local storage. Reusable widgets and Provider for state.</p>
+            <p class="tags"><span>Provider</span><span>SharedPreferences</span><span>Responsive UI</span></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h3>Meals App</h3>
+              <p class="row-type">Recipe browser</p>
+            </div>
+            <p class="row-desc">Browse meals by category, filter, save favorites and open detail screens, using Navigator and grid layouts.</p>
+            <p class="tags"><span>Navigator</span><span>GridView</span><span>Custom widgets</span></p>
+          </li>
+        </ul>
+
+        <p class="more-link"><a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener">All repositories on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="skills-title">Skills</h2>
+        </header>
+        <dl class="skills">
+          <div><dt>Mobile</dt><dd>Flutter, Dart, custom widgets, animation, responsive and RTL layouts</dd></div>
+          <div><dt>State management</dt><dd>BLoC and Cubit, GetX, Provider, Riverpod</dd></div>
+          <div><dt>Backend</dt><dd>Firebase (Auth, Firestore, push), Supabase, REST APIs with Dio</dd></div>
+          <div><dt>Architecture and testing</dt><dd>Clean Architecture, unit and widget tests, Play Store and App Store releases</dd></div>
+          <div><dt>Tools</dt><dd>Git, GitHub, GitLab, Android Studio, VS Code, CI/CD basics</dd></div>
+          <div><dt>Working style</dt><dd>Agile and Scrum, code review, mentoring, technical teaching</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-tint" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="exp-title">Experience</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="job">
+            <p class="job-when">Sep 2025 – Jan 2026</p>
+            <div class="job-body">
+              <h3>Vice Head of Flutter, GDG Benha</h3>
+              <ul>
+                <li>Led Flutter community activities covering REST API integration and Firebase.</li>
+                <li>Ran hands-on workshops on GetX, BLoC and Cubit.</li>
+                <li>Mentored developers and supported technical sessions.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <p class="job-when">Jun 2025 – Nov 2025</p>
+            <div class="job-body">
+              <h3>Flutter Instructor, Skills Area</h3>
+              <ul>
+                <li>Taught Flutter and Dart to beginner and intermediate learners.</li>
+                <li>Guided students through building real apps from scratch.</li>
+                <li>Reviewed student code with written feedback.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <p class="job-when">2022 – 2026</p>
+            <div class="job-body">
+              <h3>B.Ed., Faculty of Specific Education, Benha University</h3>
+              <ul>
+                <li>Studied alongside Flutter development, community leadership and teaching.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Have an app to build?</h2>
+          <p class="lead">I take on freelance projects, full-time roles and Flutter mentoring. I reply within a day.</p>
+          <a class="mail" href="mailto:ahmed.alaayq@gmail.com">ahmed.alaayq@gmail.com</a>
+        </div>
+        <ul class="contact-list">
+          <li><span>Phone</span><a href="tel:+201066120492">+20 106 612 0492</a></li>
+          <li><span>Location</span><span>Cairo, Egypt</span></li>
+          <li><span>Languages</span><span>Arabic (native), English (B2/C1)</span></li>
+          <li><span>GitHub</span><a href="https://github.com/ahmedalaayq" target="_blank" rel="noopener">github.com/ahmedalaayq</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ahmed-alaayq-21a55b279" target="_blank" rel="noopener">ahmed-alaayq</a></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer" role="contentinfo">
-    <div class="container footer-inner">
-      <p class="footer-logo">
-        <span class="logo-bracket">&lt;</span>Ahmed<span class="logo-accent">Alaayq</span><span class="logo-bracket">/&gt;</span>
-      </p>
-      <p class="footer-copy">
-        Ahmed Alaayq <i class="fa-solid fa-heart" style="color:#F87171"></i> Flutter Developer &nbsp;·&nbsp; 2026
-      </p>
-      <div class="footer-links">
-        <a href="#hero">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Work</a>
-        <a href="#contact">Contact</a>
-      </div>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Ahmed Alaayq</p>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
-
-  <button id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
 
   <script src="script.js"></script>
 </body>
